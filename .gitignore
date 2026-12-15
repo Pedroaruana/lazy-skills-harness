@@ -1,0 +1,28 @@
+# dependencias
+node_modules/
+
+# segredos
+.env
+.env.*
+!.env.example
+
+# build e cobertura
+dist/
+coverage/
+*.tsbuildinfo
+
+# skills do ECC baixadas por npm run skills:fetch
+vendor/
+
+# runs gravadas localmente (o replay publico fica em data/replay)
+runs/
+
+# pasta onde o modo live executa comandos
+workspace/
+
+# sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
