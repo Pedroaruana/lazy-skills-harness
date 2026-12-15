@@ -1,0 +1,8 @@
+node_modules
+dist
+coverage
+vendor
+runs
+package-lock.json
+workspace
+web/public/logo.png
