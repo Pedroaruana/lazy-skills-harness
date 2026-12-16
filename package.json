@@ -9,6 +9,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "skills:fetch": "node scripts/fetch-skills.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
