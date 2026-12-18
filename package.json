@@ -9,6 +9,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "harness": "node --env-file-if-exists=.env src/cli.ts",
     "skills:fetch": "node scripts/fetch-skills.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
