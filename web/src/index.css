@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+/* paleta do terminal: tons de cinza. O azul existe so no logo */
+@theme {
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-bg: #121212;
+  --color-panel: #1c1c1c;
+  --color-well: #1d1d1d;
+  --color-ink: #0b0b0b;
+  --color-body: #e6e6e6;
+  --color-bright: #f2f2f2;
+  --color-soft: #bdbdbd;
+  --color-mute: #8a8a8a;
+  --color-faint: #6f6f6f;
+  --color-line: #3a3a3a;
+  --color-edge: #2a2a2a;
+
+  --animate-blink: blink 1s steps(1) infinite;
+  --animate-line-in: line-in 0.18s ease-out both;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-cell-in: cell-in 0.45s ease-out both;
+  --animate-cell-lit: cell-lit 0.9s ease-out both;
+  --animate-node: node-pulse 1.2s ease-in-out infinite;
+
+  @keyframes node-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.65;
+    }
+  }
+
+  @keyframes line-in {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes cell-in {
+    from {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes cell-lit {
+    0% {
+      box-shadow: 0 0 0 0 rgb(242 242 242 / 0.9);
+      transform: scale(1.8);
+    }
+    100% {
+      box-shadow: 0 0 0 8px rgb(242 242 242 / 0);
+      transform: scale(1);
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+html {
+  background: var(--color-bg);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-body);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@layer base {
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-bright);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-bright);
+    color: var(--color-ink);
+  }
+}
+
+.scroll-term::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-term::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+}
+
+/* quem pede menos movimento no sistema nao ve animacao */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
