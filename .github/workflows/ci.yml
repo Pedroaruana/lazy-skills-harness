@@ -24,8 +24,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
 
       - run: npm ci
+      - run: npm run web:install
 
-      - name: Tipos, lint, formato e testes
+      - name: Tipos, lint, formato, testes e build do front
         run: npm run check
