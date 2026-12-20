@@ -18,6 +18,10 @@ describe('parseHash', () => {
     expect(parseHash('#/skills?q=tdd&g=security')).toEqual({ view: 'skills', query: 'tdd', group: 'security' })
   })
 
+  it('reconhece a pagina de privacidade e termos', () => {
+    expect(parseHash('#/privacidade')).toEqual({ view: 'legal', query: '', group: '' })
+  })
+
   it('reconhece contexto', () => {
     expect(parseHash('#/contexto')).toEqual({ view: 'context', query: '', group: '' })
   })

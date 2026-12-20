@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useRoute, type Route } from './lib/router.ts'
 import { useTerminal } from './terminal/useTerminal.ts'
 import { Context } from './views/Context.tsx'
+import { Legal } from './views/Legal.tsx'
 import { Skills } from './views/Skills.tsx'
 import { Terminal } from './views/Terminal.tsx'
 
@@ -15,12 +16,14 @@ const TITLES: Record<Route['view'], string> = {
   terminal: 'lazy-skills-harness',
   skills: 'skills | lazy-skills-harness',
   context: 'contexto | lazy-skills-harness',
+  legal: 'privacidade e termos | lazy-skills-harness',
 }
 
 const WIDTH: Record<Route['view'], string> = {
   terminal: 'max-w-[88rem]',
   skills: 'max-w-5xl',
   context: 'max-w-5xl',
+  legal: 'max-w-3xl',
 }
 
 export const App = () => {
@@ -58,7 +61,17 @@ export const App = () => {
           <Skills key={`${route.query}|${route.group}`} initialQuery={route.query} group={route.group} />
         )}
         {route.view === 'context' && <Context />}
+        {route.view === 'legal' && <Legal />}
       </main>
+      <footer className="border-t border-edge px-4 py-3 text-xs text-mute">
+        <div className="mx-auto flex max-w-[88rem] flex-wrap gap-x-4 gap-y-1">
+          <a href="#/privacidade" className="text-mute hover:text-bright">
+            privacidade e termos de uso
+          </a>
+          <span>licença MIT</span>
+          <span>skills do ECC, também MIT</span>
+        </div>
+      </footer>
     </div>
   )
 }
