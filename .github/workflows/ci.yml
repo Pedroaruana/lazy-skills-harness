@@ -33,3 +33,27 @@ jobs:
 
       - name: Tipos, lint, formato, testes e build do front
         run: npm run check
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build da imagem
+        run: docker build -t lazy-skills-harness .
+
+      # a imagem publica deve subir com o modo live desativado e servindo o front
+      - name: Teste de fumaca do container
+        run: |
+          docker run -d --name app -p 3000:3000 lazy-skills-harness
+          for i in $(seq 1 40); do curl -fs localhost:3000/health && break; sleep 1; done
+          curl -fs localhost:3000/health
+          curl -fs localhost:3000/api/config | grep '"allowLive":false'
+          curl -fs localhost:3000/ | grep '<div id="root">'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:3000/api/runs -H 'content-type: application/json' -d '{"task":"x","mode":"live"}')" = 403
+          curl -sI localhost:3000/health | grep -i content-security-policy
+
+      - name: Logs do container
+        if: always()
+        run: docker logs app || true

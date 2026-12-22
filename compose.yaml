@@ -1,0 +1,22 @@
+# uso local: docker compose up --build  ->  http://localhost:3000
+# O modo live fica ativo aqui, mas os comandos rodam dentro do container, nao na sua maquina.
+# O modelo e o Ollama do host (Windows e Mac). No Linux o extra_hosts abaixo faz o mesmo.
+services:
+  app:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      ALLOW_LIVE: 'true'
+      LLM_BASE_URL: http://host.docker.internal:11434/v1
+      LLM_MODEL: qwen2.5:7b
+      SKILLS_PROFILE: profiles/demo.txt
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    volumes:
+      - workspace:/app/workspace
+      - runs:/app/runs
+
+volumes:
+  workspace:
+  runs:

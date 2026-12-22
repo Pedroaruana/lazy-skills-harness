@@ -1,0 +1,15 @@
+.git
+.github
+.vscode
+.env
+.env.*
+node_modules
+**/node_modules
+vendor
+runs
+workspace
+coverage
+web/dist
+docs
+*.md
+!web/README.md
