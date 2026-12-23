@@ -126,7 +126,7 @@ export const Skills = ({ initialQuery, group }: { initialQuery: string; group: s
         })}
       </div>
       <p className="mt-3 text-xs text-mute">
-        ● carregada na última run. tokens: corpo completo da skill, contagem aproximada.
+        ● carregada na última run. tokens: corpo completo da skill. O método de contagem está na tela Contexto.
       </p>
     </section>
   )

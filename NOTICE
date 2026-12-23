@@ -3,3 +3,7 @@ Elas sao baixadas em tempo de execucao por `npm run skills:fetch`, a partir de
 https://github.com/affaan-m/ECC, num commit fixo, e ficam em vendor/ (ignorado pelo git).
 
 O ECC e distribuido sob a licenca MIT por seus autores.
+
+A contagem exata de tokens usa o tokenizer do Qwen2.5-7B-Instruct (licenca Apache-2.0, Alibaba Cloud),
+baixado por npm run tokenizer:fetch a partir de https://huggingface.co/Qwen/Qwen2.5-7B-Instruct, numa revisao
+fixa, e guardado em vendor/ (ignorado pelo git). Este projeto nao o redistribui.

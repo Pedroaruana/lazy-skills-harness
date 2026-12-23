@@ -1,10 +1,10 @@
 import { createInterface } from 'node:readline/promises'
-import { loadConfiguredSkills, modelFromEnv } from './core/config.ts'
+import { loadConfiguredSkills, loadCounter, modelFromEnv } from './core/config.ts'
 import type { LoopEvent } from './core/events.ts'
 import { runLoop } from './core/loop.ts'
 import { toMarkdownTable } from './core/report.ts'
 import { buildSystemPrompt } from './core/skills.ts'
-import { approxCounter, measureContext } from './core/tokens.ts'
+import { measureContext } from './core/tokens.ts'
 import { createToolRunner } from './core/tools.ts'
 
 const [command, ...args] = process.argv.slice(2)
@@ -39,7 +39,9 @@ const skillsCommand = async () => {
 const contextCommand = async () => {
   const { skills } = await loadSkills()
   const loaded = new Set((args[0] ?? '').split(',').filter(Boolean))
-  console.log(toMarkdownTable(await measureContext(skills, loaded, approxCounter, 'approx')))
+  const { count, method, tokenizer } = await loadCounter(process.env)
+  console.log(toMarkdownTable(await measureContext(skills, loaded, count, method, tokenizer)))
+  if (method === 'approx') console.error('tokenizer nao encontrado. Para a contagem exata: npm run tokenizer:fetch')
 }
 
 const runCommand = async () => {

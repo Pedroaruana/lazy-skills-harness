@@ -9,12 +9,12 @@ COPY web web
 COPY src/core src/core
 RUN npm --prefix web run build
 
-# skills do ECC no commit fixo definido em scripts/fetch-skills.ts
+# skills do ECC e tokenizer do Qwen2.5, ambos em revisao fixa (veja os scripts em scripts/)
 FROM node:24-alpine AS skills
 RUN apk add --no-cache git
 WORKDIR /app
-COPY scripts/fetch-skills.ts scripts/fetch-skills.ts
-RUN node scripts/fetch-skills.ts
+COPY scripts/fetch-skills.ts scripts/fetch-tokenizer.ts scripts/
+RUN node scripts/fetch-skills.ts && node scripts/fetch-tokenizer.ts
 
 FROM node:24-alpine AS deps
 WORKDIR /app
@@ -34,6 +34,7 @@ COPY profiles profiles
 COPY data data
 COPY --from=skills /app/vendor/ecc/skills vendor/ecc/skills
 COPY --from=skills /app/vendor/ecc/manifests vendor/ecc/manifests
+COPY --from=skills /app/vendor/tokenizer vendor/tokenizer
 COPY --from=web /app/web/dist web/dist
 RUN mkdir -p workspace runs && chown -R node:node workspace runs
 USER node

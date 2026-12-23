@@ -3,7 +3,7 @@ import type { ContextReport } from './contract.ts'
 const fmt = (n: number) => n.toLocaleString('pt-BR')
 
 const methodLabel = (r: ContextReport) =>
-  r.method === 'exact' ? 'medido com o tokenizer do modelo' : 'aproximado (~4 caracteres por token)'
+  r.method === 'exact' ? `medido com o tokenizer ${r.tokenizer ?? 'do modelo'}` : 'aproximado (~4 caracteres por token)'
 
 export const toMarkdownTable = (r: ContextReport) =>
   [

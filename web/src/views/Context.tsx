@@ -20,7 +20,9 @@ const Block = ({ title, report }: { title: string; report: ContextReport }) => {
       <h2 className="m-0 mb-3 inline-block bg-bright px-3 py-0.5 text-sm font-bold text-ink">{title}</h2>
       <p className="m-0 mb-3 text-sm text-mute">
         contagem{' '}
-        {report.method === 'exact' ? 'medida com o tokenizer do modelo' : 'aproximada, ~4 caracteres por token'}
+        {report.method === 'exact'
+          ? `medida com o tokenizer ${report.tokenizer ?? 'do modelo'}`
+          : 'aproximada, ~4 caracteres por token'}
       </p>
       <div className="scroll-term overflow-x-auto">
         <pre className="m-0 text-sm text-body">
