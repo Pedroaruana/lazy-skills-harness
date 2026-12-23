@@ -9,17 +9,26 @@ export type TokenCounter = (text: string) => number | Promise<number>
 export const approxCounter: TokenCounter = (text) => Math.ceil(text.length / 4)
 
 // contagens por skill, feitas uma vez e reaproveitadas (a API calcula o relatorio varias vezes)
-export type SkillCounts = { method: CountMethod; base: number; catalog: number; bodies: Map<string, number> }
+export type SkillCounts = {
+  method: CountMethod
+  // nome do tokenizer, quando a contagem e exata
+  tokenizer?: string
+  base: number
+  catalog: number
+  bodies: Map<string, number>
+}
 
 export const countSkills = async (
   skills: SkillMeta[],
   count: TokenCounter,
   method: CountMethod,
+  tokenizer?: string,
 ): Promise<SkillCounts> => {
   const bodies = new Map<string, number>()
   for (const skill of skills) bodies.set(skill.name, await count(await readSkillBody(skill)))
   return {
     method,
+    tokenizer,
     base: await count(buildSystemPrompt([])),
     catalog: await count(buildSystemPrompt(skills)),
     bodies,
@@ -39,6 +48,7 @@ export const reportFrom = (counts: SkillCounts, loadedNames: Iterable<string>): 
   const savedPct = allSkills === 0 ? 0 : Math.round(((allSkills - lazy) / allSkills) * 1000) / 10
   return {
     method: counts.method,
+    tokenizer: counts.tokenizer,
     skillCount: counts.bodies.size,
     loadedCount: [...loadedSet].filter((n) => counts.bodies.has(n)).length,
     allSkills,
@@ -54,4 +64,5 @@ export const measureContext = async (
   loadedNames: ReadonlySet<string>,
   count: TokenCounter,
   method: CountMethod,
-): Promise<ContextReport> => reportFrom(await countSkills(skills, count, method), loadedNames)
+  tokenizer?: string,
+): Promise<ContextReport> => reportFrom(await countSkills(skills, count, method, tokenizer), loadedNames)

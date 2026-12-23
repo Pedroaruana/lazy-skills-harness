@@ -18,3 +18,10 @@ describe('toMarkdownTable', () => {
     expect(table).toContain('85%')
   })
 })
+
+describe('toMarkdownTable com tokenizer', () => {
+  it('diz qual tokenizer mediu', () => {
+    const table = toMarkdownTable({ ...base, method: 'exact', tokenizer: 'Qwen/Qwen2.5-7B-Instruct' })
+    expect(table).toContain('medido com o tokenizer Qwen/Qwen2.5-7B-Instruct')
+  })
+})

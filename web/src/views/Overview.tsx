@@ -54,7 +54,11 @@ export const Overview = ({
           o texto completo entra no contexto só nessa hora: em média {fmt(stats.avgBody)} tokens por skill, e a maior (
           {stats.maxBody.name}) tem {fmt(stats.maxBody.tokens)}.
         </Step>
-        <p className="mt-2 mb-0 text-xs text-mute">contagem aproximada, ~4 caracteres por token.</p>
+        <p className="mt-2 mb-0 text-xs text-mute">
+          {context?.method === 'exact'
+            ? `contagem medida com o tokenizer ${context.tokenizer ?? 'do modelo'}.`
+            : 'contagem aproximada, ~4 caracteres por token.'}
+        </p>
       </section>
 
       <section className="mb-10" aria-label="Anatomia de uma skill">

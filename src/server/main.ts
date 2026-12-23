@@ -1,16 +1,17 @@
 import { mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { serve } from '@hono/node-server'
-import { loadConfiguredSkills, modelFromEnv } from '../core/config.ts'
+import { loadConfiguredSkills, loadCounter, modelFromEnv } from '../core/config.ts'
 import { loadGroups } from '../core/groups.ts'
-import { approxCounter, countSkills } from '../core/tokens.ts'
+import { countSkills } from '../core/tokens.ts'
 import { createApp } from './app.ts'
 import { mountStatic } from './static.ts'
 
 const env = process.env
 const { skills, profile, dir } = await loadConfiguredSkills(env)
 const groups = await loadGroups(dir)
-const counts = await countSkills(skills, approxCounter, 'approx')
+const { count, method, tokenizer } = await loadCounter(env)
+const counts = await countSkills(skills, count, method, tokenizer)
 const workspace = resolve(env.WORKSPACE_DIR ?? 'workspace')
 await mkdir(workspace, { recursive: true })
 

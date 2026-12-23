@@ -4,6 +4,8 @@ export type CountMethod = 'approx' | 'exact'
 
 export type ContextReport = {
   method: CountMethod
+  // tokenizer usado quando a contagem e exata
+  tokenizer?: string
   skillCount: number
   loadedCount: number
   // (A) prompt base mais o corpo de todas as skills

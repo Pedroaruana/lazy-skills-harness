@@ -34,3 +34,19 @@ describe('measureContext', () => {
     expect(r).toMatchObject({ method: 'exact', allSkills: 2, catalog: 1, lazy: 1 })
   })
 })
+
+describe('tokenizer no relatorio', () => {
+  it('repassa o nome do tokenizer para o relatorio', async () => {
+    const dir = await makeSkillsDir({ a: skillFile('alpha', 'primeira') })
+    const { skills } = await loadSkillIndex(dir)
+    const r = await measureContext(skills, new Set(), () => 1, 'exact', 'Qwen/Qwen2.5-7B-Instruct')
+    expect(r).toMatchObject({ method: 'exact', tokenizer: 'Qwen/Qwen2.5-7B-Instruct' })
+  })
+
+  it('nao traz tokenizer na contagem aproximada', async () => {
+    const dir = await makeSkillsDir({ a: skillFile('alpha', 'primeira') })
+    const { skills } = await loadSkillIndex(dir)
+    const r = await measureContext(skills, new Set(), approxCounter, 'approx')
+    expect(r.tokenizer).toBeUndefined()
+  })
+})
