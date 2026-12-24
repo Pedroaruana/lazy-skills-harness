@@ -1,0 +1,27 @@
+[
+  {
+    "id": "tdd-cpf",
+    "task": "Escreva os testes e depois a implementação de uma função que valida CPF em TypeScript.",
+    "skills": ["tdd-workflow", "typescript-patterns"]
+  },
+  {
+    "id": "revisao-login",
+    "task": "Revise um endpoint de login em busca de falhas de segurança.",
+    "skills": ["security-review"]
+  },
+  {
+    "id": "dockerfile-node",
+    "task": "Crie um Dockerfile para uma API Node.",
+    "skills": ["docker-patterns"]
+  },
+  {
+    "id": "rotas-pedidos",
+    "task": "Projete as rotas REST de um sistema de pedidos.",
+    "skills": ["api-design"]
+  },
+  {
+    "id": "lista-react",
+    "task": "A renderização de uma lista grande em React está lenta. Como melhorar?",
+    "skills": ["react-performance"]
+  }
+]
