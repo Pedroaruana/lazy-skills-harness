@@ -44,6 +44,20 @@ describe('runLoop', () => {
     expect(r.loadedSkills).toEqual(['alpha'])
   })
 
+  it('nao manda o corpo de uma skill duas vezes para o contexto', async () => {
+    let reads = 0
+    const tools: ToolRunner = async () => {
+      reads++
+      return 'CORPO'
+    }
+    const load = (id: string) => call(id, 'load_skill', { name: 'alpha' })
+    const { result, events } = setup([load('1'), load('2'), final('ok')], tools)
+    expect((await result).loadedSkills).toEqual(['alpha'])
+    expect(reads).toBe(1)
+    const outputs = events.flatMap((e) => (e.type === 'tool_result' ? [e.output] : []))
+    expect(outputs).toEqual(['CORPO', 'skill alpha is already loaded above'])
+  })
+
   it('pede permissao para run_command e executa quando permitido', async () => {
     const { result, asked, events } = setup([call('1', 'run_command', { command: 'ls' }), final('ok')], echoTools)
     await result
