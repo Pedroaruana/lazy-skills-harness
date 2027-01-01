@@ -78,6 +78,11 @@ export const runLoop = async ({
           continue
         }
       }
+      // o corpo ja esta no contexto: repetir dobraria o custo e a medicao contaria uma vez so
+      if (call.name === 'load_skill' && loaded.has(call.args.name ?? '')) {
+        respond(true, `skill ${call.args.name} is already loaded above`)
+        continue
+      }
       try {
         const output = await tools(call.name, call.args)
         if (call.name === 'load_skill') loaded.add(call.args.name ?? '')
