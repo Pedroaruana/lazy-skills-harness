@@ -23,7 +23,7 @@ const Key = ({ children }: { children: ReactNode }) => <span className="text-bri
 export const Legal = () => (
   <article aria-label="Privacidade e termos de uso">
     <h1 className="m-0 mb-1 text-lg font-bold text-bright">privacidade e termos de uso</h1>
-    <p className="m-0 mb-8 text-xs text-mute">última atualização: 15/12/2026</p>
+    <p className="m-0 mb-8 text-xs text-mute">última atualização: 01/01/2027</p>
 
     <Section title="resumo">
       <p>
@@ -102,7 +102,8 @@ export const Legal = () => (
         </Item>
         <Item>
           as skills são do Everything Claude Code (ECC), distribuído sob a licença MIT por seus autores. Este projeto
-          não as inclui nem as redistribui.
+          não as inclui, com exceção do texto de uma delas dentro da gravação do modo replay, que acompanha a licença do
+          ECC.
         </Item>
         <Item>
           não tente contornar a confirmação de comandos nem sair da pasta de trabalho. Se achar uma falha, reporte pelo
